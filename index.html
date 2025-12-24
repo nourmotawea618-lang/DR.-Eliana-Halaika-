@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عروض د. إليانا حلايقة - New Year Offers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* ألوان الهوية الجديدة مستوحاة من الصورة */
+            --primary-color: #c04678; /* الوردي الغامق (لون الإطار والشعار) */
+            --primary-hover: #a03560; /* درجة أغمق عند التحويم */
+            --bg-pink: #fdf2f7; /* خلفية وردية فاتحة جداً */
+            --white: #ffffff;
+            --text-dark: #4a4a4a;
+            --text-light: #666;
+            --accent-gold: #d4af37; /* لمسة ذهبية بسيطة للفخامة */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-pink);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px; /* مساحة لزر الواتساب */
+        }
+
+        /* تنسيق الهيدر */
+        header {
+            background: linear-gradient(135deg, #d86b95, #c04678);
+            color: var(--white);
+            text-align: center;
+            padding: 50px 20px;
+            box-shadow: 0 4px 15px rgba(192, 70, 120, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* تنسيق الأقسام */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            display: inline-block;
+            background: var(--bg-pink);
+            padding: 0 20px;
+            z-index: 1;
+            position: relative;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+        /* شبكة العروض */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        /* تصميم الكارت */
+        .offer-card {
+            background: var(--white);
+            border-radius: 20px; /* حواف أكثر دائرية مثل الصورة */
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(192, 70, 120, 0.08);
+            transition: transform 0.3s ease;
+            border: 1px solid #fce4ec;
+            border-top: 5px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(192, 70, 120, 0.15);
+        }
+
+        .offer-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .offer-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .offer-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .price-tag {
+            background: #fce4ec; /* خلفية وردية خفيفة للسعر */
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: auto;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9em;
+            margin-left: 5px;
+        }
+
+        /* زر الدعوة لاتخاذ إجراء */
+        .cta-button {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 15px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(192, 70, 120, 0.3);
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--primary-hover);
+        }
+
+        /* الفوتر */
+        footer {
+            background: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer .address {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 10px;
+            direction: rtl;
+        }
+
+        /* زر الواتساب العائم */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            left: 30px; /* يظهر على اليسار */
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20ba5a;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 5px;">DR. Eliana Halaika</div>
+        <div class="subtitle">Pharmacist & Skin Care Beauty</div>
+        <h1>✨ عروض وجه جديد للسنة الجديدة ✨</h1>
+        <p>2025 بداية جديدة لبشرتك</p>
+    </header>
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>🌸 عروض البشرة والنضارة</h2>
+        </div>
+        <div class="offers-grid">
+            <div class="offer-card" style="border: 2px solid var(--primary-color);">
+                <div class="offer-icon">💡</div>
+                <h3 class="offer-title">حل التصبغات (عرض خاص)</h3>
+                <div class="offer-desc">
+                    <ul>
+                        <li>جلسات ميزو تفتيح (بتوصل المواد مباشرة لمكان التصبغ)</li>
+                        <li>ديرمابن مع سيرومات خاصة لتجديد البشرة</li>
+                        <li>علاجات كلف متقدمة بأنظمة مدروسة</li>
+                    </ul>
+                </div>
+                <div class="price-tag">
+                    نتائج تبين تدريجياً وبطريقة آمنة
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">🧖‍♀️</div>
+                <h3 class="offer-title">بكج الدلال المتكامل</h3>
+                <div class="offer-desc">
+                    تنظيف عميق + روتين عناية كامل للبيت (غسول، مرطب، واقي شمس بقيمة 250 شيكل).
+                </div>
+                <div class="price-tag">
+                    <span class="old-price">450</span> 350 شيكل
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">💉</div>
+                <h3 class="offer-title">بكج النضارة الفورية</h3>
+                <div class="offer-desc">
+                    تنظيف بشرة + إبرة نضارة (Dives wrinkle out) لشد وتفتيح فوري.
+                </div>
+                <div class="price-tag">
+                    <span class="old-price">700</span> 500 شيكل
+                </div>
+            </div>
+             <div class="offer-card">
+                <div class="offer-icon">✨</div>
+                <h3 class="offer-title">خصم العيادة</h3>
+                <div class="offer-desc">
+                    خصم 10% على كل جلسات العيادة (فيلر، بوتوكس، تقشير، وميزو).
+                </div>
+                <div class="price-tag">
+                    خصم 10%
+                </div>
+            </div>
+        </div>
+
+
+        <div class="section-title">
+            <h2>💇‍♀️ عروض الشعر والفروة</h2>
+        </div>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-icon">🚿</div>
+                <h3 class="offer-title">جلسة Detox للفروة</h3>
+                <div class="offer-desc">
+                    تنظيف عميق للفروة + بكج عناية عشان شعرك يتنفس من قلب.
+                </div>
+                <div class="price-tag">
+                    <span class="old-price">300</span> 220 شيكل
+                </div>
+            </div>
+        </div>
+
+
+        <div class="section-title">
+            <h2>✨ عروض الليزر والتوفير</h2>
+        </div>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-icon">🎁</div>
+                <h3 class="offer-title">النعومة هدية</h3>
+                <div class="offer-desc">
+                    خصم 10% على جلسات ليزر Full Body + بكج عناية بالجسم هدية.
+                </div>
+                <div class="price-tag">
+                    خصم 10% + هدية
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">💳</div>
+                <h3 class="offer-title">2025 VIP Pass</h3>
+                <div class="offer-desc">
+                    سنة خالية من الشعر: ادفعي مرة واحدة لعدد جلسات مفتوح لكامل الجسم لمدة سنة.
+                </div>
+                <div class="price-tag">
+                    عرض سنوي مفتوح
+                </div>
+            </div>
+             <div class="offer-card">
+                <div class="offer-icon">🔄</div>
+                <h3 class="offer-title">باكدج اللمسة الأخيرة</h3>
+                <div class="offer-desc">
+                    اشتري 4 جلسات واحصلي على جلستين رتوش (Retouch) مجاناً.
+                </div>
+                <div class="price-tag">
+                    4 + 2 مجاناً
+                </div>
+            </div>
+        </div>
+
+
+        <div class="section-title">
+            <h2>🌟 عروض النضارة (Glow Up)</h2>
+        </div>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-icon">👸</div>
+                <h3 class="offer-title">باقة السندريلا</h3>
+                <div class="offer-desc">
+                    هيدرافيشال (تنظيف عميق) + ديرمابن + ماسك الذهب.
+                </div>
+                <div class="price-tag">
+                    إشراقة للمناسبات
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">❄️</div>
+                <h3 class="offer-title">Fresh Start 2025</h3>
+                <div class="offer-desc">
+                    تقشير بارد (Cold Peeling) + جلسة ميزوثيرابي للنضارة.
+                </div>
+                <div class="price-tag">
+                    تجديد للبشرة
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">🎨</div>
+                <h3 class="offer-title">Mix & Match</h3>
+                <div class="offer-desc">
+                    اختاري أي 3 خدمات (تنظيف بشرة، تقشير شفايف، تشقير...) بسعر ثابت.
+                </div>
+                <div class="price-tag">
+                   سعر باقة مخفض
+                </div>
+            </div>
+        </div>
+
+
+        <div class="section-title">
+            <h2>💉 عروض الحقن (Botox & Fillers)</h2>
+        </div>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-icon">⏳</div>
+                <h3 class="offer-title">عرض الزمن الجميل</h3>
+                <div class="offer-desc">
+                    حقن بوتوكس للجبهة وحول العين + 1 مل فيلر.
+                </div>
+                <div class="price-tag">
+                    Time Freeze
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">📐</div>
+                <h3 class="offer-title">تحديد الملامح (Contour)</h3>
+                <div class="offer-desc">
+                    تكساس (تحديد الفك) + فيلر ذقن بسعر الحزمة الواحدة.
+                </div>
+                <div class="price-tag">
+                    عرض خاص
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">👯‍♀️</div>
+                <h3 class="offer-title">عرض الأصحاب</h3>
+                <div class="offer-desc">
+                    هاتي صاحبتك واقسموا الخصم! 20% لكل واحدة لو حجزتوا فيلر أو بوتوكس سوا.
+                </div>
+                <div class="price-tag">
+                    خصم 20%
+                </div>
+            </div>
+        </div>
+
+        <a href="https://wa.me/970597990599" target="_blank" class="cta-button">
+            <i class="fab fa-whatsapp"></i> احجزي موعدك الآن
+        </a>
+
+    </div>
+
+    <footer>
+        <h3>مركز د. إليانا حلايقة</h3>
+        <p>Pharmacist & Skin Care Beauty</p>
+        <div class="address">
+            <p>📍 رام الله - طلعة بوظة ركب - بالقرب من نوتيلا</p>
+            <p>مقابل الشمعة - عمارة عزيز مول - الطابق الرابع</p>
+        </div>
+        <p style="margin-top: 15px; font-size: 1.2rem;">📞 0597990599</p>
+        <p style="margin-top: 20px; font-size: 0.8rem;">&copy; 2025 Dr. Eliana Halaika</p>
+    </footer>
+
+    <a href="https://wa.me/970597990599" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
